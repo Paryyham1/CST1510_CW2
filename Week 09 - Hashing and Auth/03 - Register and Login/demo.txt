@@ -1,0 +1,3 @@
+alice,$2b$12$lSTr/VhBpoNr6xf6GnlOTuUopo1AsW2ueYQf6p1xIitVXHQv7Sh4y
+ParaPlayZ,$2b$12$QGGWKxF0brQbM37a7RNsw.jBogXYHdCcieov6EQywJUGZLLgPxOCK
+ParaPlayZ,$2b$12$4TfwXgDQ/Iy3lr4qI3j1Lu.gEored1KYtPL5Oli4YpMfisIoZpVg2
