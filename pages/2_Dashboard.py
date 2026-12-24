@@ -1,9 +1,10 @@
-"""pages/2_Dashboard.py - numbers and charts about the data."""
+"""pages/2_Dashboard.py - Week 11: numbers and charts about the data."""
 
 import streamlit as st
 
 from app_model.db import connect_database
 from app_model.records import get_all_records
+from app_model.repository import Repository
 from app_model.session import require_login
 
 st.set_page_config(page_title="Dashboard", layout="wide")
@@ -49,3 +50,9 @@ right.bar_chart(df.groupby(category)[value].mean())
 
 st.subheader(f"Every row: {value}")
 st.line_chart(df[value].reset_index(drop=True))
+
+# the most popular repository, shown using the Repository class
+repos = [Repository.from_row(row) for _, row in df.iterrows()]
+top = max(repos, key=lambda repo: repo.popularity())
+st.subheader("Most popular repository")
+st.write(top.summary())

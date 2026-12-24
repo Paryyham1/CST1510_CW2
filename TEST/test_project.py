@@ -1,6 +1,6 @@
-"""tests/test_project.py -.
+"""tests/test_project.py - automatic checks that need no internet and no API key.
 
-Run them from the CST1510_CW2 folder:  python -m pytest
+Run them from the CST1510_CW2 folder:  python -m pytest TEST
 """
 
 import pandas as pd
@@ -8,6 +8,7 @@ import pandas as pd
 from app_model.ai import ask_ai, build_data_summary
 from app_model.db import connect_database
 from app_model.records import add_record, count_records, delete_record, get_all_records, search_records, update_record
+from app_model.repository import Repository
 from app_model.schema import create_user_table
 from app_model.users import get_user, login_user, register_user
 
@@ -113,3 +114,15 @@ def test_ask_ai_sends_the_question_and_returns_the_answer():
 
 def test_ask_ai_without_a_key_does_not_crash():
     assert "No API key" in ask_ai("hi", pd.DataFrame({"x": [1]}))
+
+
+# ---- Repository class ----------------------------------------------------------
+
+def test_repository_popularity_is_stars_plus_forks():
+    repo = Repository("demo", "Python", 10, 5, 2, 100)
+    assert repo.popularity() == 15
+
+
+def test_repository_popular_threshold():
+    assert Repository("demo", "Python", 999, 0, 0, 1).is_popular() is False
+    assert Repository("demo", "Python", 1000, 0, 0, 1).is_popular() is True
