@@ -234,5 +234,5 @@ Parham Hajinia · M01152124 · [GitHub](https://github.com/Paryyham1) · Built f
 
 - **Data:** [GitHub REST API](https://docs.github.com/en/rest)
 - **Libraries:** [requests](https://requests.readthedocs.io), [Streamlit](https://streamlit.io), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org), [pytest](https://pytest.org)
-- **Generative AI:** Grammarly and Grok and chat gpt used for correcting and formatting my draft paragraphs 
+- **Generative AI:** Grammarly, Grok, and ChatGPT were used to assist with correcting grammar, improving sentence structure, and formatting my draft paragraphs to make them clearer and easier to understand
 
